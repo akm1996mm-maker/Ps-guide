@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photoshop Guide Offline</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background: #eceff1; }
+        header { background: #001e36; color: white; padding: 20px; text-align: center; }
+        .list-container { padding: 15px; }
+        .card { 
+            background: white; padding: 15px; margin-bottom: 10px; 
+            border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex; align-items: center; cursor: pointer;
+        }
+        .icon { width: 45px; height: 45px; background: #31a8ff; border-radius: 8px; margin-right: 15px; }
+        
+        /* Modal Style */
+        #detail-page { 
+            display: none; position: fixed; top: 0; left: 0; 
+            width: 100%; height: 100%; background: white; z-index: 999; 
+        }
+        .content { padding: 20px; }
+        .back-btn { 
+            background: #eee; border: none; padding: 10px 15px; 
+            border-radius: 5px; margin-bottom: 20px; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Photoshop Tools</h2>
+</header>
+
+<div class="list-container" id="tools-list">
+    </div>
+
+<div id="detail-page">
+    <div class="content">
+        <button class="back-btn" onclick="closePage()">← Back</button>
+        <h1 id="t-name"></h1>
+        <hr>
+        <p id="t-desc" style="line-height: 1.6; color: #444; font-size: 18px;"></p>
+    </div>
+</div>
+
+<script>
+    // ဒီနေရာမှာ သင်ထည့်ချင်တဲ့ tool အချက်အလက်တွေ စာရိုက်ထည့်ပါ
+    const myData = [
+        { name: "Move Tool", desc: "Move Tool သည် Layer များကို နေရာရွှေ့ရန် သုံးသည်။ Shortcut မှာ V ဖြစ်သည်။" },
+        { name: "Marquee Tool", desc: "ပုံများကို လေးထောင့်ပုံစံ Selection ပေးရန် သုံးသည်။ Shortcut မှာ M ဖြစ်သည်။" },
+        { name: "Lasso Tool", desc: "လက်ဖြင့် အလွတ်ဆွဲပြီး Selection ပေးရန် သုံးသည်။ Shortcut မှာ L ဖြစ်သည်။" },
+        { name: "Crop Tool", desc: "ပုံ၏ အရွယ်အစားကို ဖြတ်ထုတ်ရန် သုံးသည်။ Shortcut မှာ C ဖြစ်သည်။" }
+    ];
+
+    const listDiv = document.getElementById('tools-list');
+
+    myData.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `<div class="icon"></div> <b>${item.name}</b>`;
+        div.onclick = () => {
+            document.getElementById('t-name').innerText = item.name;
+            document.getElementById('t-desc').innerText = item.desc;
+            document.getElementById('detail-page').style.display = 'block';
+        };
+        listDiv.appendChild(div);
+    });
+
+    function closePage() {
+        document.getElementById('detail-page').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
+#8098ff
